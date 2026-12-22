@@ -1,0 +1,6 @@
+{
+  "name": "결 코칭랩 — 청소년 자기이해·진로 코칭",
+  "description": "정답을 강요하지 않고 스스로 질문하고 실험하며 방향을 잡는 청소년 1:1 자기주도 코칭·멘토링 프로그램",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,120 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'hello.partnerinthinking@gmail.com';
+    }
+
+    function isValidInquiryFields(data) {
+      return data.parentName is string && data.parentName.size() >= 1 && data.parentName.size() <= 60
+        && data.contact is string && data.contact.size() >= 3 && data.contact.size() <= 120
+        && data.studentAge is string && data.studentAge.size() >= 1 && data.studentAge.size() <= 40
+        && data.concern is string && data.concern.size() >= 1 && data.concern.size() <= 80
+        && data.preferredMethod is string && data.preferredMethod in ['전화 사전 상담', '이메일 답변']
+        && data.note is string && data.note.size() <= 1000
+        && data.keywords is list && data.keywords.size() <= 2
+        && (data.keywords.size() == 0 || (data.keywords[0] is string && data.keywords[0].size() <= 40))
+        && (data.keywords.size() < 2 || (data.keywords[1] is string && data.keywords[1].size() <= 40))
+        && data.status is string && data.status in ['new', 'in_progress', 'completed']
+        && (!('adminMemo' in data) || (data.adminMemo is string && data.adminMemo.size() <= 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInquiryCreate(data) {
+      return data.keys().hasAll([
+          'parentName',
+          'contact',
+          'studentAge',
+          'concern',
+          'preferredMethod',
+          'note',
+          'keywords',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'parentName',
+          'contact',
+          'studentAge',
+          'concern',
+          'preferredMethod',
+          'note',
+          'keywords',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidInquiryFields(data)
+        && data.status == 'new'
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidInquiryUpdate(data) {
+      return data.keys().hasAll([
+          'parentName',
+          'contact',
+          'studentAge',
+          'concern',
+          'preferredMethod',
+          'note',
+          'keywords',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'parentName',
+          'contact',
+          'studentAge',
+          'concern',
+          'preferredMethod',
+          'note',
+          'keywords',
+          'status',
+          'createdAt',
+          'updatedAt',
+          'adminMemo'
+        ])
+        && isValidInquiryFields(data)
+        && data.updatedAt == request.time;
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get: if isAdmin() && isValidId(inquiryId);
+      allow list: if isAdmin();
+      allow create: if isValidId(inquiryId) && isValidInquiryCreate(incoming());
+      allow update: if isAdmin()
+        && isValidId(inquiryId)
+        && isValidInquiryUpdate(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminMemo', 'updatedAt'])
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(inquiryId);
+    }
+  }
+}

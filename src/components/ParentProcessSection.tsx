@@ -1,0 +1,233 @@
+import { Fragment } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
+import {
+  PARENT_EMPATHY_ITEMS,
+  PROGRAM_DELIVERABLES,
+  PROGRAM_OPTIONS,
+  UNIFIED_PROGRAM_STAGES,
+} from '../data/programData';
+import { RevealBlock } from './RevealBlock';
+
+export function ParentProcessSection() {
+  return (
+    <section className="border-b border-[#DDD0C3] bg-[#EAE0D5]/45 py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        {/* Part 1: Why Now Section */}
+        <RevealBlock>
+          <div id="why-now" className="scroll-mt-24">
+            <div className="max-w-5xl">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#7A5E48]">
+                WHY NOW · 자기 주도 성장
+              </p>
+              <h2 className="mt-2.5 text-[clamp(1.45rem,2.45vw,2.05rem)] font-bold leading-[1.4] tracking-tight text-[#2C241E] break-keep">
+                쏟아지는 정보와 주어진 답이 넘치는 시대일수록
+                <br />
+                더 많은 외부 자극이 아닌 &lsquo;스스로 생각하고 선택하는 힘&rsquo;이 필요합니다.
+              </h2>
+              <p className="mt-4 text-[15px] leading-[1.85] text-[#4E4137] break-keep sm:text-base">
+                지식은 누구나 쉽게 얻는 시대지만, 정작 내가 무엇을 원하는지 알고 스스로 판단하는 힘은 저절로 자라지 않습니다.
+                <br className="hidden lg:inline" />
+                <span className="lg:hidden"> </span>
+                학년이 올라가고 속도가 빨라지기 전에, 자신의 생각을 꺼내 방향을 정해보는 경험이 지금 필요합니다.
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+              {PARENT_EMPATHY_ITEMS.map((item) => (
+                <article
+                  key={item.index}
+                  className="flex h-full flex-col rounded-xl border border-[#D8C9BA] bg-[#FAF6F2] p-6 sm:p-7"
+                >
+                  <div className="lg:min-h-[72px]">
+                    <span className="text-xs font-semibold text-[#7A5E48] tabular-nums">
+                      {item.index}
+                    </span>
+                    <h3 className="mt-2 text-lg font-bold leading-snug text-[#2C241E]">
+                      {item.title}
+                    </h3>
+                  </div>
+
+                  <div className="mt-4 flex items-center rounded-lg bg-[#EAE0D5]/70 p-4 lg:h-[138px]">
+                    <p className="font-editorial text-sm leading-[1.75] text-[#2C241E]">
+                      {item.teenQuote}
+                    </p>
+                  </div>
+
+                  <p className="mt-5 flex-1 text-sm leading-[1.75] text-[#5E4F44]">
+                    {item.context}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </RevealBlock>
+
+        {/* Part 2: 4-Stage Coaching & Mentoring Program */}
+        <RevealBlock className="mt-20">
+          <div id="program" className="scroll-mt-24 border-t border-[#D8C9BA] pt-16">
+            <div className="min-w-0 max-w-full">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#7A5E48]">
+                1:1 COACHING &amp; MENTORING PROGRAM
+              </p>
+              <h3 className="mt-2.5 text-[clamp(1.18rem,4.9vw,1.5rem)] font-bold leading-[1.4] tracking-tight text-[#2C241E] break-keep sm:text-[28px]">
+                신뢰 형성에서 자기주도 실행까지,
+                <br />
+                청소년의 속도로 함께 걷는 4단계 여정
+              </h3>
+              <p className="mt-3.5 max-w-full text-[14.5px] font-semibold leading-[1.7] text-[#2C241E] break-keep sm:text-base lg:whitespace-nowrap">
+                정답을 지시하거나 시간표를 대신 관리하는 학원이 아닌,{' '}
+                <span className="underline decoration-[#8C6F56]/55 decoration-2 underline-offset-4">
+                  자기 기준으로 행동 실험과 점검 기준을 세우는 1:1 과정
+                </span>
+                입니다.
+              </p>
+
+              <div className="mt-5 flex max-w-full flex-col gap-1 border-t border-[#D8C9BA]/80 pt-3.5 text-[13px] leading-relaxed text-[#6E5C4E] break-keep">
+                <span className="font-medium text-[#5E4F44]">
+                  총 8회 · 회당 50분 (대면 또는 화상 대면 1:1)
+                </span>
+                <span className="lg:whitespace-nowrap">
+                  단계별 회차는 참고용이며 청소년의 상태와 속도에 맞춰 유연하게 진행됩니다.
+                </span>
+              </div>
+            </div>
+
+            {/* 4-Stage Journey Cards */}
+            <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {UNIFIED_PROGRAM_STAGES.map((stage) => (
+                <article
+                  key={stage.step}
+                  className="flex h-full flex-col rounded-xl border border-[#CFC0B0] bg-[#FAF6F2] p-6 shadow-[0_2px_12px_-4px_rgba(44,36,30,0.06)]"
+                >
+                  <div className="flex items-center justify-between gap-2 border-b border-[#EAE0D5] pb-3.5">
+                    <span className="text-sm font-bold text-[#2C241E] tabular-nums whitespace-nowrap">
+                      Step {stage.step}
+                    </span>
+                    <span className="text-xs font-semibold text-[#7A5E48] tabular-nums whitespace-nowrap">
+                      {stage.referenceSessions}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 flex flex-col lg:min-h-[228px]">
+                    <h4 className="text-[17px] font-bold leading-snug text-[#2C241E] break-keep">
+                      {stage.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs font-medium text-[#7A5E48] break-keep">
+                      {stage.subtitle}
+                    </p>
+                    <p className="mt-3.5 text-sm leading-[1.7] text-[#4E4137] break-keep">
+                      {stage.description}
+                    </p>
+                  </div>
+
+                  <ul className="mt-5 flex-1 space-y-2.5 border-t border-[#EAE0D5] pt-5">
+                    {stage.focusPoints.map((point) => (
+                      <li key={point} className="flex items-start gap-2 text-[13px] text-[#5E4F44]">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5E48]" />
+                        <span className="leading-relaxed break-keep">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+
+            {/* Core Deliverables (지금과 앞으로 남는 핵심 결과물) */}
+            <div className="mt-7 rounded-xl border border-[#DDD0C3] bg-[#F5EFEA]/85 px-5 py-5 sm:px-7">
+              <div className="flex flex-col justify-between gap-1 border-b border-[#DFD2C4] pb-3 sm:flex-row sm:items-baseline">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#7A5E48]">
+                  과정을 마치며 남는 핵심 결과물
+                </p>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+                {PROGRAM_DELIVERABLES.map((item) => (
+                  <div key={item.index} className="flex flex-col">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-xs font-semibold text-[#7A5E48] tabular-nums shrink-0">
+                        {item.index}
+                      </span>
+                      <h4 className="text-sm font-bold leading-snug text-[#2C241E] break-keep">
+                        {item.title}
+                      </h4>
+                    </div>
+                    <p className="mt-1 pl-[22px] text-xs leading-relaxed text-[#5E4F44] break-keep">
+                      {item.detailLines.map((line, idx) => (
+                        <Fragment key={line}>
+                          {idx > 0 && (
+                            <>
+                              <span className="lg:hidden"> </span>
+                              <br className="hidden lg:inline" />
+                            </>
+                          )}
+                          {line}
+                        </Fragment>
+                      ))}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 border-t border-[#DFD2C4] pt-4 text-xs leading-[1.75] text-[#5E4F44] break-keep">
+                <p>
+                  회차마다 쌓이는 전용 기록 시트(가치·강점·중단기 목표·실행 계획 등)는 과정 종료 후 하나의 누적 아카이브로 정리됩니다.{' '}
+                  청소년의 심리적 안전과 신뢰 보호를 위해 대화 원문·세부 기록은 비공개가 원칙이며, 초기 신뢰 형성 세션 이후에는 합의된 범위 내 코치 정리 요약만 학부모와 공유됩니다.
+                </p>
+              </div>
+            </div>
+
+            {/* Quiet Text/Line Options (필요 시 선택) */}
+            <div className="mt-7 border-t border-[#D8C9BA] pt-6">
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                <div className="lg:col-span-4">
+                  <p className="text-xs font-semibold tracking-[0.14em] text-[#7A5E48]">
+                    옵션 (필요 시 선택)
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#5E4F44]">
+                    정규 4단계 과정과 별도로 필요에 따라 선택하실 수 있습니다.
+                  </p>
+                </div>
+
+                <div className="divide-y divide-[#DFD2C4] lg:col-span-8">
+                  {PROGRAM_OPTIONS.map((opt) => (
+                    <div
+                      key={opt.title}
+                      className="flex flex-col gap-1.5 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6"
+                    >
+                      <span className="w-full shrink-0 text-sm font-bold text-[#2C241E] break-keep sm:w-56">
+                        {opt.title}
+                      </span>
+                      <p className="text-sm leading-relaxed text-[#5E4F44] break-keep">
+                        {opt.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Independent Section Bottom CTA */}
+            <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-[#D8C9BA] pt-6 sm:flex-row sm:items-center">
+              <div className="min-w-0">
+                <p className="text-base font-bold leading-relaxed text-[#2C241E] break-keep">
+                  ‘조금 더 지켜보자’며 미루기보다, 작은 대화가 필요해 보이는 지금이 가장 가볍게 시작하기 좋은 때입니다.
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-[#5E4F44] break-keep">
+                  학년이 올라가며 수동적 패턴이 굳어지기 전에, 20분 전화·이메일 사전 대화나 1회 코칭·멘토링부터 부담 없이 시작해 보세요.
+                </p>
+              </div>
+
+              <a
+                href="#contact"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#2C241E] px-6 py-3 text-sm font-semibold text-[#FAF6F2] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#43372E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6F56] focus-visible:ring-offset-2 focus-visible:ring-offset-[#EAE0D5]"
+              >
+                사전 대화 신청하기
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </RevealBlock>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Parent consultation inquiry submitted from the Partner In Thinking Contact form.",
+      "type": "object",
+      "properties": {
+        "parentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Guardian or parent name."
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Phone number or email address."
+        },
+        "studentAge": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Student grade or age group."
+        },
+        "concern": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Primary concern selected by parent."
+        },
+        "preferredMethod": {
+          "type": "string",
+          "enum": ["전화 사전 상담", "이메일 답변"],
+          "description": "Preferred pre-consultation method."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional free-form message from the parent."
+        },
+        "keywords": {
+          "type": "array",
+          "description": "Up to two optional Explore keyword tags selected by the teenager."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "in_progress", "completed"],
+          "description": "Inquiry workflow status managed by admin."
+        },
+        "adminMemo": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Private memo added by the admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was last updated."
+        }
+      },
+      "required": [
+        "parentName",
+        "contact",
+        "studentAge",
+        "concern",
+        "preferredMethod",
+        "note",
+        "keywords",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Parent consultation inquiries; write-once public create, admin-only read/update/delete for hello.partnerinthinking@gmail.com."
+    }
+  }
+}
