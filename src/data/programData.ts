@@ -22,6 +22,11 @@ export interface ProgramDeliverable {
   detailLines: string[];
 }
 
+export interface ParentCommunicationStep {
+  title: string;
+  descriptionLines: string[];
+}
+
 export interface ProgramOptionItem {
   label: string;
   title: string;
@@ -133,7 +138,7 @@ export const UNIFIED_PROGRAM_STAGES: UnifiedProgramStage[] = [
     focusPoints: [
       '타인의 기대가 아닌 나만의 기준에 맞춘 목표 선택',
       '이번 학기 단기 학습·탐색 과제와 중장기 진로 연결',
-      '23년 현장 문제 해결 경험 기반의 현실적 목표 설계',
+      '스스로 문제를 정의하고 우선순위를 세우는 현실적 목표 설계',
     ],
   },
   {
@@ -182,6 +187,30 @@ export const PROGRAM_DELIVERABLES: ProgramDeliverable[] = [
     detailLines: [
       '자기 기준 기반 실행·점검 프레임으로',
       '세운 행동·루틴 설계 및 점검 기준',
+    ],
+  },
+];
+
+export const PARENT_COMMUNICATION_STEPS: ParentCommunicationStep[] = [
+  {
+    title: '시작 전 · 사전 소통 세션 (1회)',
+    descriptionLines: [
+      '현재 고민과 기대하는 변화, 진행 원칙(비밀 보장 범위 등)을',
+      '함께 조율합니다.',
+    ],
+  },
+  {
+    title: 'Step 03 이후 · 중간 방향 공유 (이메일)',
+    descriptionLines: [
+      '대화 원문은 비공개로 지키며, 합의된 범위 내에서',
+      '현재 흐름과 핵심 방향을 요약해 전달합니다.',
+    ],
+  },
+  {
+    title: '종료 후 · 마무리 소통 세션 (1회)',
+    descriptionLines: [
+      '과정을 통해 드러난 변화와 강점, 이후 가정에서 이어갈 수 있는',
+      '지지 방법을 함께 나눕니다.',
     ],
   },
 ];

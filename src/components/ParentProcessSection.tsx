@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import {
+  PARENT_COMMUNICATION_STEPS,
   PARENT_EMPATHY_ITEMS,
   PROGRAM_DELIVERABLES,
   PROGRAM_OPTIONS,
@@ -84,7 +85,7 @@ export function ParentProcessSection() {
 
               <div className="mt-5 flex max-w-full flex-col gap-1 border-t border-[#D8C9BA]/80 pt-3.5 text-[13px] leading-relaxed text-[#6E5C4E] break-keep">
                 <span className="font-medium text-[#5E4F44]">
-                  총 8회 · 회당 50분 (대면 또는 화상 대면 1:1)
+                  청소년 1:1 8회 + 학부모 소통 세션 2회 (시작 전·종료 후) · 회당 50분 (대면 또는 화상 대면)
                 </span>
                 <span className="lg:whitespace-nowrap">
                   단계별 회차는 참고용이며 청소년의 상태와 속도에 맞춰 유연하게 진행됩니다.
@@ -173,6 +174,41 @@ export function ParentProcessSection() {
                   회차마다 쌓이는 전용 기록 시트(가치·강점·중단기 목표·실행 계획 등)는 과정 종료 후 하나의 누적 아카이브로 정리됩니다.{' '}
                   청소년의 심리적 안전과 신뢰 보호를 위해 대화 원문·세부 기록은 비공개가 원칙이며, 초기 신뢰 형성 세션 이후에는 합의된 범위 내 코치 정리 요약만 학부모와 공유됩니다.
                 </p>
+              </div>
+            </div>
+
+            {/* Parent Communication & Guidance Strip */}
+            <div className="mt-5 rounded-xl border border-[#DDD0C3] bg-[#FAF6F2]/80 px-5 py-5 sm:px-7">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#7A5E48]">
+                  학부모 소통 및 진행 안내
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#4E4137] break-keep">
+                  청소년의 심리적 안전과 신뢰를 지키면서, 가정 내에서도 같은 방향을 바라볼 수 있도록 아래의 소통 과정을 함께 진행합니다.
+                </p>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-4 border-t border-[#E4D8CC] pt-4 md:grid-cols-3 md:gap-5">
+                {PARENT_COMMUNICATION_STEPS.map((step) => (
+                  <div key={step.title} className="flex flex-col">
+                    <h4 className="text-[13.5px] font-bold leading-snug text-[#2C241E] break-keep">
+                      {step.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed tracking-[-0.015em] text-[#5E4F44] break-keep">
+                      {step.descriptionLines.map((line, idx) => (
+                        <Fragment key={line}>
+                          {idx > 0 && (
+                            <>
+                              <span className="lg:hidden"> </span>
+                              <br className="hidden lg:inline" />
+                            </>
+                          )}
+                          {line}
+                        </Fragment>
+                      ))}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
