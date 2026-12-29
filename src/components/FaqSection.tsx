@@ -3,11 +3,15 @@ import { ChevronDown } from 'lucide-react';
 import { FAQ_LIST } from '../data/programData';
 import { RevealBlock } from './RevealBlock';
 
+const DEFAULT_OPEN_FAQ_IDS = ['faq-reluctant', 'faq-confidential'];
+
 export function FaqSection() {
-  const [openFaqId, setOpenFaqId] = useState<string>(FAQ_LIST[0].id);
+  const [openFaqIds, setOpenFaqIds] = useState<string[]>(DEFAULT_OPEN_FAQ_IDS);
 
   const toggleFaq = (id: string) => {
-    setOpenFaqId((prev) => (prev === id ? '' : id));
+    setOpenFaqIds((prev) =>
+      prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id],
+    );
   };
 
   return (
@@ -35,7 +39,7 @@ export function FaqSection() {
 
             <div className="min-w-0 divide-y divide-[#D8C9BA] rounded-xl border border-[#D8C9BA] bg-[#FAF6F2] lg:col-span-8">
               {FAQ_LIST.map((item) => {
-                const isOpen = openFaqId === item.id;
+                const isOpen = openFaqIds.includes(item.id);
                 return (
                   <div key={item.id}>
                     <button

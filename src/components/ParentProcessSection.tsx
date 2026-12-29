@@ -1,15 +1,18 @@
-import { Fragment } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { Fragment, useState } from 'react';
+import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import {
   PARENT_COMMUNICATION_STEPS,
   PARENT_EMPATHY_ITEMS,
   PROGRAM_DELIVERABLES,
   PROGRAM_OPTIONS,
+  REFUND_POLICY_ITEMS,
   UNIFIED_PROGRAM_STAGES,
 } from '../data/programData';
 import { RevealBlock } from './RevealBlock';
 
 export function ParentProcessSection() {
+  const [isRefundOpen, setIsRefundOpen] = useState(false);
+
   return (
     <section className="border-b border-[#DDD0C3] bg-[#EAE0D5]/45 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -26,7 +29,7 @@ export function ParentProcessSection() {
                 더 많은 외부 자극이 아닌 &lsquo;스스로 생각하고 선택하는 힘&rsquo;이 필요합니다.
               </h2>
               <p className="mt-4 text-[15px] leading-[1.85] text-[#4E4137] break-keep sm:text-base">
-                지식은 누구나 쉽게 얻는 시대지만, 정작 내가 무엇을 원하는지 알고 스스로 판단하는 힘은 저절로 자라지 않습니다.
+                AI 시대에는 과거의 정답표가 더 이상 답을 주지 않습니다. 지식은 누구나 쉽게 얻지만, 스스로 묻고 판단하는 힘은 저절로 자라지 않기 때문입니다.
                 <br className="hidden lg:inline" />
                 <span className="lg:hidden"> </span>
                 학년이 올라가고 속도가 빨라지기 전에, 자신의 생각을 꺼내 방향을 정해보는 경험이 지금 필요합니다.
@@ -71,16 +74,12 @@ export function ParentProcessSection() {
                 1:1 COACHING &amp; MENTORING PROGRAM
               </p>
               <h3 className="mt-2.5 text-[clamp(1.18rem,4.9vw,1.5rem)] font-bold leading-[1.4] tracking-tight text-[#2C241E] break-keep sm:text-[28px]">
-                신뢰 형성에서 자기주도 실행까지,
+                내면의 중심이 서지 않으면,
                 <br />
-                청소년의 속도로 함께 걷는 4단계 여정
+                어떤 공부도 끝까지 이어지지 않습니다.
               </h3>
               <p className="mt-3.5 max-w-full text-[14.5px] font-semibold leading-[1.7] text-[#2C241E] break-keep sm:text-base lg:whitespace-nowrap">
-                정답을 지시하거나 시간표를 대신 관리하는 학원이 아닌,{' '}
-                <span className="underline decoration-[#8C6F56]/55 decoration-2 underline-offset-4">
-                  자기 기준으로 행동 실험과 점검 기준을 세우는 1:1 과정
-                </span>
-                입니다.
+                8회 세션으로 흔들리지 않는 기준을 세워, 스스로 버티고 해내는 힘을 만듭니다.
               </p>
 
               <div className="mt-5 flex max-w-full flex-col gap-1 border-t border-[#D8C9BA]/80 pt-3.5 text-[13px] leading-relaxed text-[#6E5C4E] break-keep">
@@ -89,6 +88,12 @@ export function ParentProcessSection() {
                 </span>
                 <span className="lg:whitespace-nowrap">
                   단계별 회차는 참고용이며 청소년의 상태와 속도에 맞춰 유연하게 진행됩니다.
+                </span>
+                <span className="mt-1 text-[12.5px] leading-[1.7] text-[#6E5C4E]">
+                  대면 세션은 서울 지역에서 진행되며, 지역과 관계없이 화상 대면으로도 동일하게 참여하실 수 있습니다.
+                  <br className="hidden lg:inline" />
+                  <span className="lg:hidden"> </span>
+                  8회 종료 후 추가 연계는 학생과 학부모의 합의에 따라 목표 확장이나 점검이 필요한 경우에만 별도로 논의합니다.
                 </span>
               </div>
             </div>
@@ -185,6 +190,9 @@ export function ParentProcessSection() {
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#4E4137] break-keep">
                   청소년의 심리적 안전과 신뢰를 지키면서, 가정 내에서도 같은 방향을 바라볼 수 있도록 아래의 소통 과정을 함께 진행합니다.
+                  <br className="hidden lg:inline" />
+                  <span className="lg:hidden"> </span>
+                  코칭은 아이의 변화를 만드는 시간이며, 사전·사후 소통 세션은 그 변화가 가정에서도 이어지도록 방향을 맞추는 자리입니다.
                 </p>
               </div>
 
@@ -210,6 +218,78 @@ export function ParentProcessSection() {
                   </div>
                 ))}
               </div>
+            </div>
+
+            {/* Tuition Info Box */}
+            <div className="mt-5 rounded-xl border border-[#DDD0C3] bg-[#F5EFEA]/90 px-5 py-5 sm:px-7 sm:py-6">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#7A5E48]">
+                수강료 안내 (VAT 포함)
+              </p>
+
+              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+                <div className="flex flex-col rounded-lg border border-[#C8B7A6] bg-[#FAF6F2] p-5">
+                  <h4 className="text-[15.5px] font-bold leading-snug text-[#2C241E] tabular-nums break-keep sm:text-base">
+                    정규 8회 과정 &mdash; 1,320,000원
+                  </h4>
+                  <p className="mt-2 text-xs leading-[1.75] text-[#4E4137] break-keep sm:text-[13px]">
+                    청소년 1:1 코칭·멘토링 8회(회당 50분) + 학부모 소통 세션 2회(사전·사후) + 중간 방향 요약 이메일 + 전용 누적 아카이브
+                  </p>
+                </div>
+
+                <div className="flex flex-col rounded-lg border border-[#DDD0C3] bg-[#FAF6F2]/70 p-5">
+                  <h4 className="text-[15px] font-bold leading-snug text-[#2C241E] tabular-nums break-keep">
+                    먼저 경험해 보는 1회 체험 &mdash; 150,000원
+                  </h4>
+                  <p className="mt-2 text-xs leading-[1.75] text-[#5E4F44] break-keep sm:text-[13px]">
+                    정규 과정 시작 전 적합성을 확인하는 단회 세션입니다. (체험 후 정규 8회 등록 시 체험비 150,000원을 제외한 1,170,000원으로 결제 진행)
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-4 border-t border-[#DFD2C4] pt-3.5 text-xs leading-relaxed text-[#6E5C4E] break-keep">
+                결제 방법: 카드 결제 및 계좌이체 (현금영수증 발행 가능)
+              </p>
+            </div>
+
+            {/* Refund Policy Accordion (default collapsed) */}
+            <div className="mt-3 overflow-hidden rounded-xl border border-[#DDD0C3] bg-[#FAF6F2]/75">
+              <button
+                type="button"
+                onClick={() => setIsRefundOpen((prev) => !prev)}
+                aria-expanded={isRefundOpen}
+                aria-controls="refund-policy-panel"
+                className="flex w-full flex-col items-start justify-between gap-2.5 px-5 py-4 text-left transition-colors hover:bg-[#F5EFEA]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8C6F56] sm:flex-row sm:items-center sm:gap-4 sm:px-7"
+              >
+                <span className="text-[13px] leading-relaxed text-[#4E4137] break-keep">
+                  첫 세션 시작 전 취소 시 전액 환불되며, 중도 취소 시 단회 정상가 기준으로 진행 회차를 정산합니다.
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#7A5E48] whitespace-nowrap">
+                  중도 취소 및 환불 기준 자세히 보기
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform duration-200 ${
+                      isRefundOpen ? 'rotate-180 text-[#2C241E]' : ''
+                    }`}
+                  />
+                </span>
+              </button>
+
+              {isRefundOpen && (
+                <div
+                  id="refund-policy-panel"
+                  className="border-t border-[#E4D8CC] bg-[#F5EFEA]/60 px-5 py-4 sm:px-7 sm:py-5"
+                >
+                  <ol className="space-y-2 text-xs leading-[1.75] text-[#4E4137] break-keep sm:text-[13px]">
+                    {REFUND_POLICY_ITEMS.map((item, idx) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span className="shrink-0 font-semibold text-[#7A5E48] tabular-nums">
+                          {idx + 1}.
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
             </div>
 
             {/* Quiet Text/Line Options (필요 시 선택) */}

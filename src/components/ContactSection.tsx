@@ -32,11 +32,11 @@ const AGE_OPTIONS = [
 ];
 
 const CONCERN_OPTIONS = [
-  '방향성 부재 · 진로 막막함',
-  '수동적인 학습 · 실행 습관',
-  '타인의 기준에 맞춘 불안 · 자존감',
-  '부모와 대화 단절 · 사춘기 소통',
-  '성향 파악 및 강점 탐색',
+  '미루기 · 무기력',
+  '진로 · 방향성 막막함',
+  '학업 스트레스 · 긴장 위축',
+  '부모와의 소통 단절',
+  '아직 잘 모르겠음 (상담 후 파악)',
 ];
 
 const CONTACT_METHODS = [
@@ -50,7 +50,7 @@ export function ContactSection({ selectedCards, onClearCards }: ContactSectionPr
   const [parentName, setParentName] = useState('');
   const [contact, setContact] = useState('');
   const [studentAge, setStudentAge] = useState('중학교 2학년');
-  const [concern, setConcern] = useState('방향성 부재 · 진로 막막함');
+  const [concern, setConcern] = useState(CONCERN_OPTIONS[0]);
   const [preferredMethod, setPreferredMethod] = useState('전화 사전 상담');
   const [note, setNote] = useState('');
   const [includeKeywords, setIncludeKeywords] = useState(true);
@@ -435,13 +435,21 @@ export function ContactSection({ selectedCards, onClearCards }: ContactSectionPr
                     </div>
                   )}
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#2C241E] px-6 py-3.5 text-sm font-semibold text-[#FAF6F2] transition-colors duration-150 hover:bg-[#43372E] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6F56] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5EFEA]"
-                  >
-                    {isSubmitting ? '접수 중입니다...' : '상담 및 답변 요청하기'}
-                  </button>
+                  <div className="pt-1">
+                    <p className="mb-3 text-xs leading-[1.7] text-[#5E4F44] break-keep">
+                      20분 사전 대화에서는 현재 아이에게 코칭이 적합한 시점인지, 어떤 방식으로 시작하면 좋을지 함께 점검합니다.
+                    </p>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#2C241E] px-6 py-3.5 text-sm font-semibold text-[#FAF6F2] transition-colors duration-150 hover:bg-[#43372E] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6F56] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5EFEA]"
+                    >
+                      {isSubmitting ? '접수 중입니다...' : '상담 및 답변 요청하기'}
+                    </button>
+                    <p className="mt-2.5 text-center text-[11.5px] leading-relaxed text-[#7A6859] break-keep">
+                      영업일 기준 24시간 내 회신드립니다 · 입력하신 정보는 사전 상담 안내 외 용도로 사용하지 않습니다.
+                    </p>
+                  </div>
                 </form>
               )}
             </div>
