@@ -28,6 +28,9 @@ export function HeroSection() {
               정체성이 세워지는 시기, 내가 누구이고 어떻게 살아갈지
               <br className="hidden sm:inline" /> 그려가는 자기주도 코칭·멘토링.
             </p>
+            <p className="mt-3 max-w-xl text-[13px] leading-[1.65] text-[#6E5C4E] break-keep">
+              전환기 청소년 대상 · 서울·부산 대면 중심(Step 01·02 대면 권장, Step 03·04 대면 선호 · 화상 협의 가능)
+            </p>
           </div>
 
           {/* Right Media Column */}
@@ -44,29 +47,44 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Full-Width 2-Column Core Pillar Strip */}
-        <div className="mt-16 grid grid-cols-1 gap-8 border-t border-[#D8C9BA] pt-10 md:grid-cols-2 md:gap-12">
+        {/* Full-Width 3-Column Core Pillar Strip */}
+        <div className="mt-16 grid grid-cols-1 items-start gap-8 border-t border-[#D8C9BA] pt-10 lg:grid-cols-3 lg:gap-10">
           {HERO_FOUNDATIONS.map((item) => (
             <div key={item.label} className="flex flex-col">
               <span className="text-xs font-semibold tracking-[0.08em] text-[#7A5E48]">
                 {item.label}
               </span>
-              <span className="mt-2 text-lg font-bold leading-snug text-[#2C241E]">
+              <span className="mt-2 text-lg font-bold leading-snug text-[#2C241E] break-keep">
                 {item.value}
               </span>
-              <p className="mt-2 text-sm leading-[1.7] text-[#5E4F44] break-keep">
-                {item.detailLines.map((line, idx) => (
-                  <Fragment key={line}>
-                    {idx > 0 && (
-                      <>
-                        <span className="md:hidden"> </span>
-                        <br className="hidden md:inline" />
-                      </>
-                    )}
-                    {line}
-                  </Fragment>
-                ))}
-              </p>
+              {item.detailLines && (
+                <p className="mt-2 text-sm leading-[1.7] text-[#5E4F44] break-keep">
+                  {item.detailLines.map((line, idx) => (
+                    <Fragment key={line}>
+                      {idx > 0 && (
+                        <>
+                          <span className="md:hidden"> </span>
+                          <br className="hidden md:inline" />
+                        </>
+                      )}
+                      {line}
+                    </Fragment>
+                  ))}
+                </p>
+              )}
+              {item.bullets && (
+                <ul className="mt-2 space-y-2 text-sm leading-[1.68] text-[#5E4F44] break-keep">
+                  {item.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.58em] h-1 w-1 shrink-0 rounded-full bg-[#8C6F56]"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

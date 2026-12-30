@@ -33,7 +33,7 @@ export function AboutCredentialsSection() {
                   />
                 </div>
                 <p className="mt-3 text-xs font-medium text-[#6E5C4E]">
-                  PARTNER IN THINKING · 수석 Thinking Partner
+                  PARTNER IN THINKING · 수석 Thinking Partner (1인 전담 진행)
                 </p>
               </div>
             </div>
@@ -48,8 +48,14 @@ export function AboutCredentialsSection() {
                 <p className="mt-5 text-xs font-semibold tracking-[0.14em] text-[#7A5E48]">
                   PROFESSIONAL EXPERIENCE
                 </p>
-                <p className="mt-3 text-sm leading-[1.85] text-[#4E4137] sm:text-[15px]">
+                <p className="mt-3 text-sm leading-[1.85] text-[#4E4137] break-keep sm:text-[15px]">
                   23년간 글로벌 기업 현장에서 브랜드와 전략을 이끌며, 정답이 없는 복잡한 문제를 스스로 정의하고 풀어 왔습니다. 수많은 사람의 성장을 가까이서 도운 그 경험을 바탕으로, 이제는 청소년들이 막연한 불안 대신 스스로의 기준을 세우고 현실적인 시야를 넓힐 수 있도록 돕는 Thinking Partner로 함께합니다.
+                </p>
+                <p className="mt-3.5 text-sm leading-[1.85] text-[#4E4137] break-keep sm:text-[15px]">
+                  <strong className="font-semibold text-[#2C241E]">
+                    PARTNER IN THINKING은 외부 강사나 코치를 배정하지 않고, 수석 Thinking Partner가 사전 소통부터 정규 8회, 사후 소통까지 전 과정을 1인으로 직접 전담합니다.
+                  </strong>{' '}
+                  한 명의 청소년을 처음부터 끝까지 같은 시선과 기록으로 살피기 때문에 코치 변경에 따른 맥락 단절이나 품질 편차 없이 일관된 호흡과 책임감으로 함께합니다.
                 </p>
               </div>
 

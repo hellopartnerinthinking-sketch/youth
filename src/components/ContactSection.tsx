@@ -190,8 +190,9 @@ export function ContactSection({ selectedCards, onClearCards }: ContactSectionPr
                 믿을 수 있는 파트너로 함께합니다.
               </h2>
               <p className="mt-4 text-sm leading-[1.85] text-[#4E4137] break-keep sm:text-base">
-                8회 과정을 바로 결정하지 않으셔도 괜찮습니다. 변화의 계기를 기다리다 시기를 놓치기보다,
-                전화 또는 이메일로 20분 남짓 가볍게 현재 고민을 나누며 1회 체험이나 정규 과정이 우리 청소년에게 맞는지 편하게 살펴보세요.
+                8회 과정을 바로 결정하지 않으셔도 괜찮습니다. 20분 사전 대화는 등록을 권하는 자리가 아니라,
+                현재 청소년에게 코칭이 적합한 시점인지 점검하고 진행 방식과 소통 경계를 함께 안내하는 자리입니다.
+                서울·부산 대면 중심의 진행 방식과 1회 체험 여부를 부담 없이 살펴보세요.
               </p>
 
               <div className="mt-8 divide-y divide-[#DFD2C4] border-y border-[#DFD2C4]">
@@ -203,8 +204,8 @@ export function ContactSection({ selectedCards, onClearCards }: ContactSectionPr
                 </div>
                 <div className="py-4">
                   <p className="text-xs font-semibold text-[#7A5E48]">정규 코칭·멘토링 세션</p>
-                  <p className="mt-1 text-sm text-[#4E4137]">
-                    대면 또는 화상 대면 1:1로 진행됩니다.
+                  <p className="mt-1 text-sm leading-relaxed text-[#4E4137] break-keep">
+                    서울·부산 대면 중심(Step 01·02 대면 권장, Step 03·04 대면 선호 · 수석 Thinking Partner 1인 전담)
                   </p>
                 </div>
                 <div className="py-4">
@@ -437,7 +438,7 @@ export function ContactSection({ selectedCards, onClearCards }: ContactSectionPr
 
                   <div className="pt-1">
                     <p className="mb-3 text-xs leading-[1.7] text-[#5E4F44] break-keep">
-                      20분 사전 대화에서는 현재 아이에게 코칭이 적합한 시점인지, 어떤 방식으로 시작하면 좋을지 함께 점검합니다.
+                      20분 사전 대화는 등록 권유 없이 적합성을 점검하는 자리이며, 실제 사용하는 양식과 구성·소통 경계는 사전 소통 과정에서 직접 확인하실 수 있습니다.
                     </p>
                     <button
                       type="submit"
@@ -446,8 +447,8 @@ export function ContactSection({ selectedCards, onClearCards }: ContactSectionPr
                     >
                       {isSubmitting ? '접수 중입니다...' : '상담 및 답변 요청하기'}
                     </button>
-                    <p className="mt-2.5 text-center text-[11.5px] leading-relaxed text-[#7A6859] break-keep">
-                      영업일 기준 24시간 내 회신드립니다 · 입력하신 정보는 사전 상담 안내 외 용도로 사용하지 않습니다.
+                    <p className="mt-2.5 text-center text-[11px] leading-relaxed text-[#7A6859] break-keep sm:text-[11.5px]">
+                      수석 Thinking Partner가 영업일 기준 24시간 내 직접 회신합니다 · 등록 강요 없으며 상담 안내 외 용도로 사용하지 않습니다.
                     </p>
                   </div>
                 </form>

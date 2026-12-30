@@ -65,9 +65,19 @@ export function FaqSection() {
 
                     {isOpen && (
                       <div className="border-t border-[#E6DACD] bg-[#F5EFEA]/70 px-6 py-5">
-                        <p className="text-sm leading-[1.8] text-[#4E4137] sm:text-[15px]">
+                        <p className="text-sm leading-[1.8] text-[#4E4137] break-keep sm:text-[15px]">
                           {item.answer}
                         </p>
+                        {item.exceptionNote && (
+                          <div className="mt-4 border-t border-[#DFD2C4] pt-3.5">
+                            <p className="text-xs font-semibold text-[#2C241E]">
+                              {item.exceptionNote.title}
+                            </p>
+                            <p className="mt-1.5 text-sm leading-[1.75] text-[#4E4137] break-keep">
+                              {item.exceptionNote.body}
+                            </p>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

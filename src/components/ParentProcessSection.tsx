@@ -81,16 +81,19 @@ export function ParentProcessSection() {
               <p className="mt-3.5 max-w-full text-[14.5px] font-semibold leading-[1.7] text-[#2C241E] break-keep sm:text-base lg:whitespace-nowrap">
                 8회 세션으로 흔들리지 않는 기준을 세워, 스스로 버티고 해내는 힘을 만듭니다.
               </p>
+              <p className="mt-2.5 max-w-4xl text-sm leading-[1.8] text-[#4E4137] break-keep sm:text-[15px]">
+                학년·학기 전환기나 시험 직후처럼 리셋이 필요한 시점에 특히 잘 맞습니다. 단기간의 내신 점수 급등이나 문제 풀이 관리가 목적이라면 이 프로그램은 맞지 않으며, 스스로 기준을 세우고 끝까지 버티며 나아갈 힘을 키우고 싶을 때 적합합니다.
+              </p>
 
               <div className="mt-5 flex max-w-full flex-col gap-1 border-t border-[#D8C9BA]/80 pt-3.5 text-[13px] leading-relaxed text-[#6E5C4E] break-keep">
                 <span className="font-medium text-[#5E4F44]">
-                  청소년 1:1 8회 + 학부모 소통 세션 2회 (시작 전·종료 후) · 회당 50분 (대면 또는 화상 대면)
+                  청소년 1:1 8회 + 학부모 소통 세션 2회(시작 전·종료 후) · 회당 50분 · 첫 세션 시작일로부터 3개월 유효 (서울·부산 대면 중심 · Step 01·02 대면 권장, Step 03·04 대면 선호 · 화상 협의 가능)
                 </span>
-                <span className="lg:whitespace-nowrap">
+                <span className="text-[#5E4F44]">
+                  모든 과정은 수석 Thinking Partner 1인 전담으로 진행되어, 코치 변경에 따른 맥락 단절이나 품질 편차가 없습니다.
+                </span>
+                <span className="mt-0.5 text-[12.5px] leading-[1.7] text-[#6E5C4E]">
                   단계별 회차는 참고용이며 청소년의 상태와 속도에 맞춰 유연하게 진행됩니다.
-                </span>
-                <span className="mt-1 text-[12.5px] leading-[1.7] text-[#6E5C4E]">
-                  대면 세션은 서울 지역에서 진행되며, 지역과 관계없이 화상 대면으로도 동일하게 참여하실 수 있습니다.
                   <br className="hidden lg:inline" />
                   <span className="lg:hidden"> </span>
                   8회 종료 후 추가 연계는 학생과 학부모의 합의에 따라 목표 확장이나 점검이 필요한 경우에만 별도로 논의합니다.
@@ -174,10 +177,13 @@ export function ParentProcessSection() {
                 ))}
               </div>
 
-              <div className="mt-5 border-t border-[#DFD2C4] pt-4 text-xs leading-[1.75] text-[#5E4F44] break-keep">
+              <div className="mt-5 space-y-2.5 border-t border-[#DFD2C4] pt-4 text-xs leading-[1.75] text-[#5E4F44] break-keep">
                 <p>
-                  회차마다 쌓이는 전용 기록 시트(가치·강점·중단기 목표·실행 계획 등)는 과정 종료 후 하나의 누적 아카이브로 정리됩니다.{' '}
-                  청소년의 심리적 안전과 신뢰 보호를 위해 대화 원문·세부 기록은 비공개가 원칙이며, 초기 신뢰 형성 세션 이후에는 합의된 범위 내 코치 정리 요약만 학부모와 공유됩니다.
+                  Step마다 쌓이는 전용 워크시트(Life Balance Wheel, 가치·강점 탐색, 중단기·실행 계획, 모니터링 시트 등)는 무단 복제 방지를 위해 홈페이지에 파일·이미지를 공개하지 않으며, &lsquo;시작 전 · 학부모 사전 소통 세션&rsquo;에서 실제 사용하는 양식과 구성을 직접 보여드립니다.
+                </p>
+                <p>
+                  누적 아카이브는 진로 탐색, 선택 과목 고민, 자기소개·면접의 기준을 정리하는 원재료로 활용되며, 입시 결과·성적 보장이나 대필·컨설팅 과정은 아닙니다.{' '}
+                  또한 청소년의 심리적 안전과 신뢰 보호를 위해 대화 원문·세부 기록은 비공개가 원칙이며, 초기 신뢰 형성 세션 이후에는 합의된 범위 내 코치 정리 요약만 학부모와 공유됩니다.
                 </p>
               </div>
             </div>
@@ -232,7 +238,7 @@ export function ParentProcessSection() {
                     정규 8회 과정 &mdash; 1,320,000원
                   </h4>
                   <p className="mt-2 text-xs leading-[1.75] text-[#4E4137] break-keep sm:text-[13px]">
-                    청소년 1:1 코칭·멘토링 8회(회당 50분) + 학부모 소통 세션 2회(사전·사후) + 중간 방향 요약 이메일 + 전용 누적 아카이브
+                    청소년 1:1 코칭·멘토링 8회(1인 전담, 회당 50분) + 학부모 소통 세션 2회(사전·사후, 활동지·기록지 구성 확인 포함) + 중간 방향 요약 이메일 + Step 01~04 누적 아카이브(진로·과목 선택·자기소개 원재료)
                   </p>
                 </div>
 
@@ -241,14 +247,15 @@ export function ParentProcessSection() {
                     먼저 경험해 보는 1회 체험 &mdash; 150,000원
                   </h4>
                   <p className="mt-2 text-xs leading-[1.75] text-[#5E4F44] break-keep sm:text-[13px]">
-                    정규 과정 시작 전 적합성을 확인하는 단회 세션입니다. (체험 후 정규 8회 등록 시 체험비 150,000원을 제외한 1,170,000원으로 결제 진행)
+                    별도의 진단이나 결과물을 제공하기보다, 정규 과정 시작 전 아이와 코치의 대화 적합성을 확인하는 단회 세션입니다. (체험 후 정규 8회 등록 시 체험비 150,000원을 제외한 1,170,000원으로 결제 진행)
                   </p>
                 </div>
               </div>
 
-              <p className="mt-4 border-t border-[#DFD2C4] pt-3.5 text-xs leading-relaxed text-[#6E5C4E] break-keep">
-                결제 방법: 카드 결제 및 계좌이체 (현금영수증 발행 가능)
-              </p>
+              <div className="mt-4 flex flex-col gap-1 border-t border-[#DFD2C4] pt-3.5 text-xs leading-relaxed text-[#6E5C4E] break-keep">
+                <p>결제 방법: 카드 결제 및 계좌이체 (현금영수증 발행 가능)</p>
+                <p>※ 모든 과정은 1회 50분 기준, 코치 교체 없는 1인 전담 진행입니다.</p>
+              </div>
             </div>
 
             {/* Refund Policy Accordion (default collapsed) */}
@@ -279,14 +286,31 @@ export function ParentProcessSection() {
                   className="border-t border-[#E4D8CC] bg-[#F5EFEA]/60 px-5 py-4 sm:px-7 sm:py-5"
                 >
                   <ol className="space-y-2 text-xs leading-[1.75] text-[#4E4137] break-keep sm:text-[13px]">
-                    {REFUND_POLICY_ITEMS.map((item, idx) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span className="shrink-0 font-semibold text-[#7A5E48] tabular-nums">
-                          {idx + 1}.
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
+                    {REFUND_POLICY_ITEMS.map((item, idx) => {
+                      const matchIdx = item.highlight
+                        ? item.text.indexOf(item.highlight)
+                        : -1;
+                      return (
+                        <li key={item.text} className="flex items-start gap-2.5">
+                          <span className="shrink-0 font-semibold text-[#7A5E48] tabular-nums">
+                            {idx + 1}.
+                          </span>
+                          <span>
+                            {item.highlight && matchIdx !== -1 ? (
+                              <>
+                                {item.text.slice(0, matchIdx)}
+                                <strong className="font-bold text-[#2C241E] tabular-nums underline decoration-[#8C6F56]/45 decoration-1 underline-offset-[3px]">
+                                  {item.highlight}
+                                </strong>
+                                {item.text.slice(matchIdx + item.highlight.length)}
+                              </>
+                            ) : (
+                              item.text
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ol>
                 </div>
               )}
@@ -329,7 +353,7 @@ export function ParentProcessSection() {
                   ‘조금 더 지켜보자’며 미루기보다, 작은 대화가 필요해 보이는 지금이 가장 가볍게 시작하기 좋은 때입니다.
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-[#5E4F44] break-keep">
-                  학년이 올라가며 수동적 패턴이 굳어지기 전에, 20분 전화·이메일 사전 대화나 1회 코칭·멘토링부터 부담 없이 시작해 보세요.
+                  등록 권유가 아닌 20분 사전 대화로 현재 시점의 적합성을 먼저 점검하며, 홈페이지에 공개하지 않는 활동지·기록지 구성과 소통 경계도 사전 소통 과정에서 직접 안내해 드립니다.
                 </p>
               </div>
 
